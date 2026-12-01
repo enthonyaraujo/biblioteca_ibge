@@ -5,7 +5,7 @@ Esta pasta contém uma biblioteca em C para consultar municípios brasileiros us
 ## Conteúdo
 
 - `src/`: código-fonte e cabeçalho da biblioteca;
-- `exercicios/`: exercícios feito pelos alunos ;
+- `exercicios/`: exercícios feito pelos alunos;
 - `sample/`: exemplo de programa que utiliza a biblioteca;
 - `docs/`: instruções de uso, fluxogramas e descrição da atividade;
 - `Makefile`: comandos para compilar o projeto;
