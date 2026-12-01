@@ -52,3 +52,13 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude -Iexercicios/comum \
 
 ./exercicios/ex03_raio_geografico/ex03
 ```
+
+### Exercício 5 - Existe rota entre duas cidades?
+```bash
+gcc exercicios/ex05_existe_rota/main.c -Iinclude -Llib -libge -lm -o ex05 && LD_LIBRARY_PATH=./lib ./ex05
+```
+
+### Exerício 6 - Menor rota por distância
+```bash
+gcc exercicios/ex06_menor_rota_dijkstra/main.c -Iinclude -Llib -libge -lm -o ex06 && LD_LIBRARY_PATH=./lib ./ex06
+```` 
