@@ -16,14 +16,39 @@ exercicios/
 └── ex08_caixeiro_viajante/    # 8. Caixeiro viajante (19 municípios A/B do RN, saindo de Acari)
 ```
 
-## Como compilar um exercício
+## Como compilar e executar os exercícios
 
-A partir da raiz do projeto (`biblioteca_ibge/`):
+A partir da raiz do projeto (`biblioteca_ibge/`), inclua o diretório `exercicios/comum/` e o arquivo `exercicios/comum/haversine.c`:
 
+### Exercício 1 — Distância entre Pau dos Ferros e Mossoró
 ```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude \
-  exercicios/ex01_distancia_cidades/main.c \
+gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude -Iexercicios/comum \
+  exercicios/ex01_distancia_cidades/main.c exercicios/comum/haversine.c \
   -Llib -libge -lm \
   -Wl,-rpath,'$ORIGIN/../../lib' \
   -o exercicios/ex01_distancia_cidades/ex01
+
+./exercicios/ex01_distancia_cidades/ex01
+```
+
+### Exercício 2 — Dez cidades mais próximas de Pau dos Ferros (RN, PB e CE)
+```bash
+gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude -Iexercicios/comum \
+  exercicios/ex02_dez_mais_proximas/main.c exercicios/comum/haversine.c \
+  -Llib -libge -lm \
+  -Wl,-rpath,'$ORIGIN/../../lib' \
+  -o exercicios/ex02_dez_mais_proximas/ex02
+
+./exercicios/ex02_dez_mais_proximas/ex02
+```
+
+### Exercício 3 — Cidades do RN até 100 km de Mossoró e Pau dos Ferros
+```bash
+gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude -Iexercicios/comum \
+  exercicios/ex03_raio_geografico/main.c exercicios/comum/haversine.c \
+  -Llib -libge -lm \
+  -Wl,-rpath,'$ORIGIN/../../lib' \
+  -o exercicios/ex03_raio_geografico/ex03
+
+./exercicios/ex03_raio_geografico/ex03
 ```
