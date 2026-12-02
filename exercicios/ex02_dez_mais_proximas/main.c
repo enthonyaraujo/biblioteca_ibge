@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "cache.h"
 #include "haversine.h"
 #include "ibge_api.h"
 
@@ -12,7 +13,7 @@
 /* RN (167) + PB (223) + CE (184) = 574 municipios; 1024 oferece margem segura. */
 #define MAX_MUNICIPIOS 1024
 #define TOP_MAIS_PROXIMAS 10
-#define MAX_TENTATIVAS 3
+#define MAX_TENTATIVAS 5
 
 typedef struct {
     int codigos[MAX_MUNICIPIOS];
@@ -51,20 +52,6 @@ static int coletarCodigosEstados(int codigo, const char *nome, void *contexto) {
     return 1;
 }
 
-/* Consulta um municipio com novas tentativas em caso de falha temporaria de rede. */
-static IbgeStatus buscarMunicipioComTentativas(int codigo, Municipio *municipio) {
-    IbgeStatus status = IBGE_ERRO_CONEXAO;
-
-    for (int tentativa = 0; tentativa < MAX_TENTATIVAS; tentativa++) {
-        status = ibgeBuscarMunicipio(codigo, municipio);
-        if (status == IBGE_OK) {
-            return IBGE_OK;
-        }
-    }
-
-    return status;
-}
-
 /* Funcao de comparacao para ordenar os pares (municipio, distancia) em ordem crescente. */
 static int compararPorDistancia(const void *a, const void *b) {
     const DistanciaMunicipio *itemA = (const DistanciaMunicipio *)a;
@@ -83,12 +70,23 @@ int main(void) {
     Municipio pauDosFerros;
     ListaCodigos lista = {0};
     DistanciaMunicipio resultados[MAX_MUNICIPIOS];
+    CacheMunicipios cache;
     IbgeStatus status;
 
-    status = buscarMunicipioComTentativas(CODIGO_PAU_DOS_FERROS, &pauDosFerros);
+    cacheInicializar(&cache);
+    if (!cacheCarregar(&cache, CACHE_MUNICIPIOS_ARQUIVO)) {
+        fprintf(stderr, "Erro ao carregar cache de municipios.\n");
+        cacheLiberar(&cache);
+        return 1;
+    }
+
+    status = obterMunicipioComCache(
+        &cache, CACHE_MUNICIPIOS_ARQUIVO,
+        CODIGO_PAU_DOS_FERROS, &pauDosFerros, MAX_TENTATIVAS);
     if (status != IBGE_OK) {
         fprintf(stderr, "Erro ao consultar Pau dos Ferros (%d): %s\n",
                 CODIGO_PAU_DOS_FERROS, ibgeStatusMensagem(status));
+        cacheLiberar(&cache);
         return 1;
     }
 
@@ -101,6 +99,7 @@ int main(void) {
             fprintf(stderr, "Erro ao listar municipios: %s\n",
                     ibgeStatusMensagem(status));
         }
+        cacheLiberar(&cache);
         return 1;
     }
 
@@ -111,10 +110,13 @@ int main(void) {
                 i + 1, lista.quantidade);
         fflush(stderr);
 
-        status = buscarMunicipioComTentativas(lista.codigos[i], &atual);
+        status = obterMunicipioComCache(
+            &cache, CACHE_MUNICIPIOS_ARQUIVO,
+            lista.codigos[i], &atual, MAX_TENTATIVAS);
         if (status != IBGE_OK) {
             fprintf(stderr, "\nErro ao consultar municipio %d: %s\n",
                     lista.codigos[i], ibgeStatusMensagem(status));
+            cacheLiberar(&cache);
             return 1;
         }
 
@@ -124,6 +126,8 @@ int main(void) {
             atual.latitude, atual.longitude);
     }
     fprintf(stderr, "\n");
+
+    cacheLiberar(&cache);
 
     qsort(resultados, (size_t)lista.quantidade, sizeof(DistanciaMunicipio),
           compararPorDistancia);

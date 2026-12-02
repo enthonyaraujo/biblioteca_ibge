@@ -1,5 +1,6 @@
 #include <stdio.h>
 
+#include "cache.h"
 #include "haversine.h"
 #include "ibge_api.h"
 
@@ -10,7 +11,7 @@
 #define RAIO_MAXIMO_KM 100.0
 /* O RN possui 167 municipios; 256 oferece margem segura. */
 #define MAX_MUNICIPIOS_RN 256
-#define MAX_TENTATIVAS 3
+#define MAX_TENTATIVAS 5
 
 typedef struct {
     int codigos[MAX_MUNICIPIOS_RN];
@@ -45,39 +46,39 @@ static int coletarCodigosRN(int codigo, const char *nome, void *contexto) {
     return 1;
 }
 
-/* Consulta um municipio com novas tentativas em caso de falha temporaria de rede. */
-static IbgeStatus buscarMunicipioComTentativas(int codigo, Municipio *municipio) {
-    IbgeStatus status = IBGE_ERRO_CONEXAO;
-
-    for (int tentativa = 0; tentativa < MAX_TENTATIVAS; tentativa++) {
-        status = ibgeBuscarMunicipio(codigo, municipio);
-        if (status == IBGE_OK) {
-            return IBGE_OK;
-        }
-    }
-
-    return status;
-}
-
 int main(void) {
     Municipio mossoro;
     Municipio pauDosFerros;
     ListaCodigos lista = {0};
     MunicipioNoRaio encontrados[MAX_MUNICIPIOS_RN];
     int totalEncontrados = 0;
+    CacheMunicipios cache;
     IbgeStatus status;
 
-    status = buscarMunicipioComTentativas(CODIGO_MOSSORO, &mossoro);
-    if (status != IBGE_OK) {
-        fprintf(stderr, "Erro ao consultar Mossoro (%d): %s\n",
-                CODIGO_MOSSORO, ibgeStatusMensagem(status));
+    cacheInicializar(&cache);
+    if (!cacheCarregar(&cache, CACHE_MUNICIPIOS_ARQUIVO)) {
+        fprintf(stderr, "Erro ao carregar cache de municipios.\n");
+        cacheLiberar(&cache);
         return 1;
     }
 
-    status = buscarMunicipioComTentativas(CODIGO_PAU_DOS_FERROS, &pauDosFerros);
+    status = obterMunicipioComCache(
+        &cache, CACHE_MUNICIPIOS_ARQUIVO,
+        CODIGO_MOSSORO, &mossoro, MAX_TENTATIVAS);
+    if (status != IBGE_OK) {
+        fprintf(stderr, "Erro ao consultar Mossoro (%d): %s\n",
+                CODIGO_MOSSORO, ibgeStatusMensagem(status));
+        cacheLiberar(&cache);
+        return 1;
+    }
+
+    status = obterMunicipioComCache(
+        &cache, CACHE_MUNICIPIOS_ARQUIVO,
+        CODIGO_PAU_DOS_FERROS, &pauDosFerros, MAX_TENTATIVAS);
     if (status != IBGE_OK) {
         fprintf(stderr, "Erro ao consultar Pau dos Ferros (%d): %s\n",
                 CODIGO_PAU_DOS_FERROS, ibgeStatusMensagem(status));
+        cacheLiberar(&cache);
         return 1;
     }
 
@@ -90,6 +91,7 @@ int main(void) {
             fprintf(stderr, "Erro ao listar municipios: %s\n",
                     ibgeStatusMensagem(status));
         }
+        cacheLiberar(&cache);
         return 1;
     }
 
@@ -100,10 +102,13 @@ int main(void) {
                 i + 1, lista.quantidade);
         fflush(stderr);
 
-        status = buscarMunicipioComTentativas(lista.codigos[i], &atual);
+        status = obterMunicipioComCache(
+            &cache, CACHE_MUNICIPIOS_ARQUIVO,
+            lista.codigos[i], &atual, MAX_TENTATIVAS);
         if (status != IBGE_OK) {
             fprintf(stderr, "\nErro ao consultar municipio %d: %s\n",
                     lista.codigos[i], ibgeStatusMensagem(status));
+            cacheLiberar(&cache);
             return 1;
         }
 
@@ -123,6 +128,8 @@ int main(void) {
         }
     }
     fprintf(stderr, "\n");
+
+    cacheLiberar(&cache);
 
     printf("=== Exercicio 3: Municipios do RN em um raio de %.0f km ===\n\n",
            RAIO_MAXIMO_KM);

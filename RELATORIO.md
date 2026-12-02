@@ -55,11 +55,12 @@ As coordenadas retornadas por `ibgeBuscarMunicipio` correspondem ao **ponto cent
 
 ## Questão 1 — Distância entre duas cidades
 
-**Código-fonte:** `exercicios/ex01_distancia_cidades/main.c`
+**Código-fonte:** `exercicios/ex01_distancia_cidades/main.c` (com módulos compartilhados `exercicios/comum/haversine.c` e `exercicios/comum/uf.c`)
 
 ### Procedimento
 
-O programa consulta diretamente os municípios de **Pau dos Ferros** (`2409407`) e **Mossoró** (`2408003`) por meio de `ibgeBuscarMunicipio`, valida o status retornado (`IBGE_OK`) e aplica `calcularDistanciaHaversine` às coordenadas obtidas.
+1. **Consulta padrão da atividade:** ao iniciar, o programa consulta diretamente os municípios de **Pau dos Ferros** (`2409407`) e **Mossoró** (`2408003`) por meio de `ibgeBuscarMunicipio`, valida o status retornado (`IBGE_OK`) e aplica `calcularDistanciaHaversine` às coordenadas obtidas.
+2. **Modo interativo complementar:** logo após exibir o resultado padrão, pergunta `"Quer consultar a distancia entre outras cidades? (Sim/Nao): "`. Caso o usuário responda **Sim**, o programa carrega a lista nacional via `ibgeListarMunicipios` (apenas uma vez, em memória), limpa a tela e permite escolher por número o estado (entre as 27 UFs brasileiras) e o município da Cidade 1; em seguida exibe o nome da Cidade 1 selecionada acima da lista de estados para escolha do estado e município da Cidade 2, exibindo ao final o resultado completo com a mesma formatação da consulta padrão.
 
 ### Dados Obtidos
 
@@ -78,9 +79,9 @@ Convertendo as coordenadas para radianos:
 
 Aplicando a fórmula de Haversine:
 
-- $a = 0{,}000113688$
-- $c = 0{,}021325333$
-- $d = 6371 \times 0{,}021325333 \approx \mathbf{135{,}86\ km}$
+- $a = 0{,}000113688$ *(valor intermediário de Haversine)*
+- $c = 0{,}021325333$ *(ângulo central em radianos)*
+- $d = 6371 \times 0{,}021325333 \approx \mathbf{135{,}86\ km}$ *(distância geográfica)*
 
 ### Resultado
 
@@ -94,7 +95,7 @@ O valor de **135,86 km** representa a **distância de grande círculo** (em linh
 
 ```bash
 gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude -Iexercicios/comum \
-  exercicios/ex01_distancia_cidades/main.c exercicios/comum/haversine.c \
+  exercicios/ex01_distancia_cidades/main.c exercicios/comum/haversine.c exercicios/comum/uf.c \
   -Llib -libge -lm \
   -Wl,-rpath,'$ORIGIN/../../lib' \
   -o exercicios/ex01_distancia_cidades/ex01
@@ -120,6 +121,8 @@ Longitude: -37.347100
 Distancia geografica (Haversine): 135.86 km
 
 Observacao: este valor representa a distancia de grande circulo (em linha reta sobre a superficie esferica da Terra, com R = 6371 km), calculada a partir do centro aproximado da caixa envolvente de cada municipio, e NAO corresponde a distancia percorrida por rodovias.
+
+Quer consultar a distancia entre outras cidades? (Sim/Nao): Nao
 ```
 
 ---
