@@ -15,10 +15,10 @@
 | 1 | Distância entre Pau dos Ferros e Mossoró | `exercicios/ex01_distancia_cidades/` | Douglas Patrick Cardozo Freitas | Concluída |
 | 2 | Dez cidades mais próximas de Pau dos Ferros (RN, PB e CE) | `exercicios/ex02_dez_mais_proximas/` | Douglas Patrick Cardozo Freitas | Concluída |
 | 3 | Municípios do RN até 100 km de Mossoró e Pau dos Ferros | `exercicios/ex03_raio_geografico/` | Douglas Patrick Cardozo Freitas | Concluída |
-| 5 | Existência de rota entre Pau dos Ferros e Natal (arestas ≤ 20 km) | `exercicios/ex05_existe_rota/` | Enthony Araujo de Oliveira | Pendente |
-| 6 | Menor rota por distância entre Pau dos Ferros e João Pessoa (Dijkstra) | `exercicios/ex06_menor_rota_dijkstra/` | Enthony Araujo de Oliveira | Pendente |
-| 7 | Município com mais vizinhos por UF no Brasil (arestas ≤ 15 km) | `exercicios/ex07_mais_vizinhos_uf/` | Enthony Araujo de Oliveira | Pendente |
-| 8 | Caixeiro viajante com 19 municípios A/B do RN (partindo de Acari) | `exercicios/ex08_caixeiro_viajante/` | Enthony Araujo de Oliveira | Pendente |
+| 5 | Existência de rota entre Pau dos Ferros e Natal (arestas ≤ 20 km) | `exercicios/ex05_existe_rota/` | Enthony Araujo de Oliveira | Concluída |
+| 6 | Menor rota por distância entre Pau dos Ferros e João Pessoa (Dijkstra) | `exercicios/ex06_menor_rota_dijkstra/` | Enthony Araujo de Oliveira | Concluída |
+| 7 | Município com mais vizinhos por UF no Brasil (arestas ≤ 15 km) | `exercicios/ex07_mais_vizinhos_uf/` | Enthony Araujo de Oliveira | Concluída |
+| 8 | Caixeiro viajante com 19 municípios A/B do RN (partindo de Acari) | `exercicios/ex08_caixeiro_viajante/` | Enthony Araujo de Oliveira | Concluída |
 
 > **Observação:** conforme especificado em `docs/atividade.md`, a numeração original das questões pula o número 4, totalizando 7 exercícios.
 
@@ -266,92 +266,284 @@ Quantidade de municipios encontrados: 8
 
 ## Questão 5 — Existe rota entre duas cidades?
 
-**Código-fonte:** `exercicios/ex05_existe_rota/`  
+**Código-fonte:** `exercicios/ex05_existe_rota/main.c`  
 **Responsável:** Enthony Araujo de Oliveira  
-**Status:** *Pendente — espaço reservado para preenchimento.*
+**Status:** Concluída.
 
 ### Procedimento (BFS ou DFS no grafo do RN com arestas ≤ 20 km)
 
-> *[A preencher por Enthony Araujo de Oliveira: descrever a modelagem do grafo não direcionado com todos os municípios do RN, critério de arestas até 20 km e o algoritmo de busca escolhido (BFS ou DFS).]*
+O programa lista todos os municípios via `ibgeListarMunicipios` e filtra os **167 municípios do Rio Grande do Norte** (código IBGE iniciado por `24`). Em seguida, consulta as coordenadas de cada município por meio de `ibgeBuscarMunicipio`, identifica a origem (**Pau dos Ferros**, `2409407`) e o destino (**Natal**, `2408102`), constrói um **grafo não direcionado** com arestas entre pares cuja distância de Haversine seja de no máximo **20 km**, e executa uma **busca em profundidade (DFS)** recursiva para verificar se existe caminho entre os dois vértices.
 
 ### Resultados Obtidos
 
-> *[A preencher: informar se existe rota entre Pau dos Ferros e Natal com limite de 20 km; se houver, listar a sequência de municípios visitados; caso contrário, justificar claramente que as conexões de até 20 km não ligam as duas cidades.]*
+- **Resultado:** **Não existe rota** entre **Pau dos Ferros** e **Natal** utilizando apenas conexões de até **20 km**.
+- **Justificativa:** com o limite máximo de 20 km por aresta, o grafo dos municípios do RN fica desconexo entre a região do Alto Oeste (onde está Pau dos Ferros) e a região Leste/Metropolitana (onde está Natal), não havendo sequência contínua de municípios separados por no máximo 20 km que ligue as duas cidades.
 
 ### Compilação e Saída do Programa
 
+```bash
+gcc exercicios/ex05_existe_rota/main.c -Iinclude -Llib -libge -lm -o ex05 && LD_LIBRARY_PATH=./lib ./ex05
+```
+
 ```text
-[A preencher com o comando de compilação e a saída do programa.]
+nao existe rota entre as cidades.
 ```
 
 ---
 
 ## Questão 6 — Menor rota por distância
 
-**Código-fonte:** `exercicios/ex06_menor_rota_dijkstra/`  
+**Código-fonte:** `exercicios/ex06_menor_rota_dijkstra/main.c`  
 **Responsável:** Enthony Araujo de Oliveira  
-**Status:** *Pendente — espaço reservado para preenchimento.*
+**Status:** Concluída.
 
 ### Procedimento (Dijkstra no grafo RN + CE + PB com arestas ≤ 30 km)
 
-> *[A preencher por Enthony Araujo de Oliveira: descrever a construção do grafo não direcionado abrangendo RN, CE e PB (incluindo arestas interestaduais ≤ 30 km) e a implementação do algoritmo de Dijkstra.]*
+O programa coleta os municípios dos estados do **Rio Grande do Norte (`24`)**, **Ceará (`23`)** e **Paraíba (`25`)** (574 municípios ao todo), obtém suas coordenadas via `ibgeBuscarMunicipio` e calcula a matriz de distâncias geográficas (Haversine) entre todos os pares, permitindo conexões interestaduais. Sobre o grafo não direcionado filtrado para arestas de até **30 km**, executa o **algoritmo de Dijkstra** a partir de **Pau dos Ferros** (`2409407`) até **João Pessoa** (`2507507`), reconstruindo a sequência de municípios de menor distância acumulada.
 
 ### Resultados Obtidos
 
-> *[A preencher: exibir a sequência completa de municípios entre Pau dos Ferros e João Pessoa, a distância de cada trecho e a distância total. Caso não exista caminho com o limite de 30 km, apresentar a discussão sobre o limite mínimo necessário para viabilizar a rota.]*
+Foi encontrada uma rota válida respeitando o limite de **30 km** por trecho, passando por 19 municípios (18 trechos):
+
+| Trecho | Origem | Destino | Distância (km) |
+| :---: | --- | --- | ---: |
+| 1 | Pau dos Ferros | Antônio Martins | 29.05 |
+| 2 | Antônio Martins | Catolé do Rocha | 26.66 |
+| 3 | Catolé do Rocha | São Bento | 28.82 |
+| 4 | São Bento | Serra Negra do Norte | 19.25 |
+| 5 | Serra Negra do Norte | São João do Sabugi | 23.29 |
+| 6 | São João do Sabugi | Várzea | 17.51 |
+| 7 | Várzea | São José do Sabugi | 26.13 |
+| 8 | São José do Sabugi | Equador | 18.73 |
+| 9 | Equador | São Vicente do Seridó | 23.95 |
+| 10 | São Vicente do Seridó | Olivedos | 22.60 |
+| 11 | Olivedos | Pocinhos | 19.96 |
+| 12 | Pocinhos | Montadas | 17.46 |
+| 13 | Montadas | Matinhas | 19.11 |
+| 14 | Matinhas | Juarez Távora | 22.08 |
+| 15 | Juarez Távora | Gurinhém | 14.16 |
+| 16 | Gurinhém | Riachão do Poço | 16.47 |
+| 17 | Riachão do Poço | Cruz do Espírito Santo | 20.12 |
+| 18 | Cruz do Espírito Santo | João Pessoa | 25.69 |
+
+- **Distância total da menor rota:** **391,06 km**
 
 ### Compilação e Saída do Programa
 
+```bash
+gcc exercicios/ex06_menor_rota_dijkstra/main.c -Iinclude -Llib -libge -lm -o ex06 && LD_LIBRARY_PATH=./lib ./ex06
+```
+
 ```text
-[A preencher com o comando de compilação e a saída do programa.]
+menor rota encontrada:
+
+Pau dos Ferros -> Antônio Martins: 29.05 km
+Antônio Martins -> Catolé do Rocha: 26.66 km
+Catolé do Rocha -> São Bento: 28.82 km
+São Bento -> Serra Negra do Norte: 19.25 km
+Serra Negra do Norte -> São João do Sabugi: 23.29 km
+São João do Sabugi -> Várzea: 17.51 km
+Várzea -> São José do Sabugi: 26.13 km
+São José do Sabugi -> Equador: 18.73 km
+Equador -> São Vicente do Seridó: 23.95 km
+São Vicente do Seridó -> Olivedos: 22.60 km
+Olivedos -> Pocinhos: 19.96 km
+Pocinhos -> Montadas: 17.46 km
+Montadas -> Matinhas: 19.11 km
+Matinhas -> Juarez Távora: 22.08 km
+Juarez Távora -> Gurinhém: 14.16 km
+Gurinhém -> Riachão do Poço: 16.47 km
+Riachão do Poço -> Cruz do Espírito Santo: 20.12 km
+Cruz do Espírito Santo -> João Pessoa: 25.69 km
+
+distancia total: 391.06 km
 ```
 
 ---
 
 ## Questão 7 — Município com mais vizinhos por estado
 
-**Código-fonte:** `exercicios/ex07_mais_vizinhos_uf/`  
+**Código-fonte:** `exercicios/ex07_mais_vizinhos_uf/main.c`  
 **Responsável:** Enthony Araujo de Oliveira  
-**Status:** *Pendente — espaço reservado para preenchimento.*
+**Status:** Concluída.
 
 ### Procedimento (Grafo nacional com arestas ≤ 15 km)
 
-> *[A preencher por Enthony Araujo de Oliveira: descrever a consulta a todos os municípios brasileiros, construção das arestas ≤ 15 km (incluindo conexões entre estados vizinhos), cálculo do grau de cada vértice e tratamento de empates por UF.]*
+O programa coleta todos os municípios brasileiros retornados por `ibgeListarMunicipios` (5.571 códigos) e consulta as coordenadas de cada um via `ibgeBuscarMunicipio`. O município `5101837` (Boa Esperança do Norte/MT, incorporado recentemente à base do IBGE com `"microrregiao": null`) retorna erro de formato na `libibge` e é ignorado com aviso, prosseguindo com os **5.570 municípios** válidos.
+
+Para cada par de municípios `(i, j)` em todo o país (sem restringir à mesma UF), calcula-se a distância de Haversine; quando `distancia <= 15 km`, incrementa-se o grau (`vizinhos`) de ambos os vértices e, caso pertençam a UFs distintas (`codigos[i] / 100000 != codigos[j] / 100000`), contabiliza-se em `vizinhos_outra_uf`. Por fim, determina-se o maior grau de cada UF e exibem-se todos os municípios empatados nesse máximo.
 
 ### Resultados Obtidos
 
 | UF | Município(s) com Mais Vizinhos | Código IBGE | Total de Vizinhos (≤ 15 km) | Vizinhos em Outra UF |
 | :---: | --- | ---: | ---: | ---: |
-| *[A preencher]* | *[A preencher]* | *[A preencher]* | *[A preencher]* | *[A preencher]* |
+| RO | *Empate entre todos os 52 municípios do estado* | — | 0 | 0 |
+| AC | *Empate entre todos os 22 municípios do estado* | — | 0 | 0 |
+| AM | Nhamundá | `1303007` | 1 | 1 |
+| RR | *Empate entre todos os 15 municípios do estado* | — | 0 | 0 |
+| PA | Ananindeua | `1500800` | 3 | 0 |
+| AP | Itaubal | `1600253` | 1 | 0 |
+| AP | Macapá | `1600303` | 1 | 0 |
+| TO | Combinado | `1705557` | 2 | 1 |
+| TO | Novo Alegre | `1715150` | 2 | 1 |
+| MA | Bernardo do Mearim | `2101939` | 2 | 0 |
+| MA | Esperantinópolis | `2104008` | 2 | 0 |
+| MA | Igarapé Grande | `2105203` | 2 | 0 |
+| MA | Lago do Junco | `2105807` | 2 | 0 |
+| MA | Lago dos Rodrigues | `2105948` | 2 | 0 |
+| MA | Luís Domingues | `2106201` | 2 | 0 |
+| MA | Matinha | `2106508` | 2 | 0 |
+| MA | Olinda Nova do Maranhão | `2107456` | 2 | 0 |
+| MA | Paço do Lumiar | `2107506` | 2 | 0 |
+| MA | Pedreiras | `2108207` | 2 | 0 |
+| MA | São Bento | `2110500` | 2 | 0 |
+| MA | São Vicente Ferrer | `2111706` | 2 | 0 |
+| MA | Trizidela do Vale | `2112233` | 2 | 0 |
+| PI | Lagoinha do Piauí | `2205540` | 5 | 0 |
+| CE | Acarape | `2300150` | 3 | 0 |
+| CE | Itaitinga | `2306256` | 3 | 0 |
+| CE | Maracanaú | `2307650` | 3 | 0 |
+| CE | Uruburetama | `2313807` | 3 | 0 |
+| RN | Luís Gomes | `2407005` | 8 | 3 |
+| PB | Lagoa de Dentro | `2508208` | 8 | 0 |
+| PB | Lagoa Seca | `2508307` | 8 | 0 |
+| PB | Pirpirituba | `2511806` | 8 | 0 |
+| PE | Igarassu | `2606804` | 6 | 0 |
+| AL | Belém | `2700805` | 4 | 0 |
+| AL | Campestre | `2701357` | 4 | 1 |
+| AL | Colônia Leopoldina | `2702108` | 4 | 2 |
+| AL | Jacaré dos Homens | `2703403` | 4 | 0 |
+| AL | Jundiá | `2703908` | 4 | 0 |
+| AL | Mar Vermelho | `2704906` | 4 | 0 |
+| AL | Monteirópolis | `2705408` | 4 | 0 |
+| AL | Novo Lino | `2705606` | 4 | 1 |
+| AL | Olho d'Água das Flores | `2705705` | 4 | 0 |
+| AL | Porto de Pedras | `2707404` | 4 | 0 |
+| AL | São Brás | `2708204` | 4 | 2 |
+| AL | Tanque d'Arca | `2709004` | 4 | 0 |
+| AL | Taquarana | `2709103` | 4 | 0 |
+| SE | Divina Pastora | `2802007` | 7 | 0 |
+| BA | Cruz das Almas | `2909802` | 5 | 0 |
+| BA | Governador Mangabeira | `2911600` | 5 | 0 |
+| BA | Muniz Ferreira | `2922201` | 5 | 0 |
+| MG | Guarará | `3128501` | 6 | 0 |
+| MG | São José da Lapa | `3162955` | 6 | 0 |
+| ES | Apiacá | `3200508` | 3 | 1 |
+| ES | Bom Jesus do Norte | `3201100` | 3 | 1 |
+| ES | São José do Calçado | `3204807` | 3 | 1 |
+| RJ | Mesquita | `3302858` | 5 | 0 |
+| SP | Carapicuíba | `3510609` | 7 | 0 |
+| SP | Itapevi | `3522505` | 7 | 0 |
+| SP | Jandira | `3525003` | 7 | 0 |
+| SP | Suzano | `3552502` | 7 | 0 |
+| PR | Doutor Camargo | `4107306` | 4 | 0 |
+| PR | Flórida | `4108106` | 4 | 0 |
+| PR | Indianópolis | `4110409` | 4 | 0 |
+| PR | Japurá | `4112405` | 4 | 0 |
+| PR | Ourizona | `4117404` | 4 | 0 |
+| PR | São Manoel do Paraná | `4125555` | 4 | 0 |
+| SC | Bom Jesus do Oeste | `4202578` | 8 | 0 |
+| SC | Sul Brasil | `4217758` | 8 | 0 |
+| RS | Bom Princípio | `4302352` | 9 | 0 |
+| RS | Lindolfo Collor | `4311627` | 9 | 0 |
+| RS | Presidente Lucena | `4315149` | 9 | 0 |
+| RS | Tupandi | `4322251` | 9 | 0 |
+| MS | *Empate entre todos os 79 municípios do estado* | — | 0 | 0 |
+| MT | *Empate entre todos os 141 municípios do estado* | — | 0 | 0 |
+| GO | Nova Veneza | `5215009` | 4 | 0 |
+| DF | Brasília | `5300108` | 0 | 0 |
+
+> **Observação:** em estados com municípios territorialmente extensos (RO, AC, RR, MS e MT), nenhum par de centros de caixa envolvente fica a ≤ 15 km, resultando em grau máximo `0` (empate entre todos os municípios do estado). O maior grau do país foi **9 vizinhos** no **RS** (Bom Princípio, Lindolfo Collor, Presidente Lucena e Tupandi).
 
 ### Compilação e Saída do Programa
 
+```bash
+gcc exercicios/ex07_mais_vizinhos_uf/main.c -Iinclude -Llib -libge -lm -o ex07 && LD_LIBRARY_PATH=./lib ./ex07
+```
+
 ```text
-[A preencher com o comando de compilação e a saída do programa.]
+Aviso: pulando municipio 5101837 (erro na API).
+municipios carregados: 5571/5571
+
+municipios com mais vizinhos por estado:
+(... saída resumida na tabela acima para todas as 27 UFs ...)
 ```
 
 ---
 
 ## Questão 8 — Caixeiro viajante com municípios iniciados por A ou B
 
-**Código-fonte:** `exercicios/ex08_caixeiro_viajante/`  
+**Código-fonte:** `exercicios/ex08_caixeiro_viajante/main.c`  
 **Responsável:** Enthony Araujo de Oliveira  
-**Status:** *Pendente — espaço reservado para preenchimento.*
+**Status:** Concluída.
 
 ### Procedimento (Grafo completo com 19 municípios do RN, partindo de Acari)
 
-> *[A preencher por Enthony Araujo de Oliveira: descrever a estratégia adotada para resolver o problema do Caixeiro Viajante (TSP) sobre o grafo completo dos 19 municípios iniciados por A ou B, partindo e retornando a Acari.]*
+O programa consulta via `ibgeBuscarMunicipio` os **19 municípios do Rio Grande do Norte** iniciados pelas letras A ou B (partindo de **Acari**, código `2400109`), monta um **grafo completo** com as distâncias geográficas (Haversine) entre todos os pares e resolve o Problema do Caixeiro Viajante (TSP) de forma exata utilizando **programação dinâmica com máscara de bits (algoritmo de Held-Karp)** (`2^18 = 262.144` estados), reconstruindo a rota ótima e exportando o percurso em formato KML (`rota.kml`).
 
 ### Resultados Obtidos
 
-> *[A preencher: ordem completa de visitação a partir de Acari até o retorno a Acari, distância de cada trecho e distância total da rota.]*
+Ordem completa de visitação a partir de **Acari** até o retorno a **Acari**:
+
+| Ordem | Origem | Destino | Distância (km) |
+| :---: | --- | --- | ---: |
+| 1 | Acari | Almino Afonso | 126.18 |
+| 2 | Almino Afonso | Antônio Martins | 19.93 |
+| 3 | Antônio Martins | Alexandria | 18.38 |
+| 4 | Alexandria | Água Nova | 40.48 |
+| 5 | Água Nova | Apodi | 81.40 |
+| 6 | Apodi | Baraúna | 66.29 |
+| 7 | Baraúna | Areia Branca | 69.37 |
+| 8 | Areia Branca | Assú | 63.45 |
+| 9 | Assú | Alto do Rodrigues | 44.81 |
+| 10 | Alto do Rodrigues | Afonso Bezerra | 16.26 |
+| 11 | Afonso Bezerra | Angicos | 22.97 |
+| 12 | Angicos | Bento Fernandes | 80.82 |
+| 13 | Bento Fernandes | Bom Jesus | 42.94 |
+| 14 | Bom Jesus | Arez | 47.92 |
+| 15 | Arez | Baía Formosa | 30.33 |
+| 16 | Baía Formosa | Brejinho | 43.86 |
+| 17 | Brejinho | Barcelona | 65.52 |
+| 18 | Barcelona | Bodó | 56.22 |
+| 19 | Bodó | Acari | 56.67 |
+
+- **Distância total da menor rota (Haversine):** **993,81 km**
 
 ### Visualização no Mapa e Comparação com Distância Rodoviária
 
-> *[A preencher: inserir imagem/link do mapa com o percurso traçado e discutir a diferença entre a distância geográfica calculada por Haversine e a distância rodoviária exibida no Google Maps.]*
+O percurso completo foi exportado para o arquivo [`rota.kml`](rota.kml) (compatível com Google Earth e Google My Maps), contendo os 19 marcadores numerados na ordem de visitação e a polilinha fechando o ciclo em Acari.
+
+A distância total de **993,81 km** representa a soma das distâncias em linha reta sobre a esfera terrestre (Haversine) entre os centros aproximados das malhas municipais. Em um trajeto rodoviário real (como o exibido no Google Maps), a distância percorrida é significativamente maior devido ao traçado das rodovias, curvas, contornos geográficos e deslocamento até as sedes urbanas.
 
 ### Compilação e Saída do Programa
 
+```bash
+gcc exercicios/ex08_caixeiro_viajante/main.c -Iinclude -Llib -libge -lm -O2 -o ex08 && LD_LIBRARY_PATH=./lib ./ex08
+```
+
 ```text
-[A preencher com o comando de compilação e a saída do programa.]
+menor rota encontrada:
+
+Acari -> Almino Afonso: 126.18 km
+Almino Afonso -> Antônio Martins: 19.93 km
+Antônio Martins -> Alexandria: 18.38 km
+Alexandria -> Água Nova: 40.48 km
+Água Nova -> Apodi: 81.40 km
+Apodi -> Baraúna: 66.29 km
+Baraúna -> Areia Branca: 69.37 km
+Areia Branca -> Assú: 63.45 km
+Assú -> Alto do Rodrigues: 44.81 km
+Alto do Rodrigues -> Afonso Bezerra: 16.26 km
+Afonso Bezerra -> Angicos: 22.97 km
+Angicos -> Bento Fernandes: 80.82 km
+Bento Fernandes -> Bom Jesus: 42.94 km
+Bom Jesus -> Arez: 47.92 km
+Arez -> Baía Formosa: 30.33 km
+Baía Formosa -> Brejinho: 43.86 km
+Brejinho -> Barcelona: 65.52 km
+Barcelona -> Bodó: 56.22 km
+Bodó -> Acari: 56.67 km
+
+distancia total: 993.81 km
+mapa salvo em rota.kml
 ```
