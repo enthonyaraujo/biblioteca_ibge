@@ -23,7 +23,7 @@ A partir da raiz do projeto (`biblioteca_ibge/`), inclua o diretório `exercicio
 ### Exercício 1 — Distância entre Pau dos Ferros e Mossoró
 ```bash
 gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude -Iexercicios/comum \
-  exercicios/ex01_distancia_cidades/main.c exercicios/comum/haversine.c \
+  exercicios/ex01_distancia_cidades/main.c exercicios/comum/haversine.c exercicios/comum/uf.c \
   -Llib -libge -lm \
   -Wl,-rpath,'$ORIGIN/../../lib' \
   -o exercicios/ex01_distancia_cidades/ex01
@@ -34,7 +34,7 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude -Iexercicios/comum \
 ### Exercício 2 — Dez cidades mais próximas de Pau dos Ferros (RN, PB e CE)
 ```bash
 gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude -Iexercicios/comum \
-  exercicios/ex02_dez_mais_proximas/main.c exercicios/comum/haversine.c \
+  exercicios/ex02_dez_mais_proximas/main.c exercicios/comum/haversine.c exercicios/comum/cache.c \
   -Llib -libge -lm \
   -Wl,-rpath,'$ORIGIN/../../lib' \
   -o exercicios/ex02_dez_mais_proximas/ex02
@@ -45,7 +45,7 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude -Iexercicios/comum \
 ### Exercício 3 — Cidades do RN até 100 km de Mossoró e Pau dos Ferros
 ```bash
 gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude -Iexercicios/comum \
-  exercicios/ex03_raio_geografico/main.c exercicios/comum/haversine.c \
+  exercicios/ex03_raio_geografico/main.c exercicios/comum/haversine.c exercicios/comum/cache.c \
   -Llib -libge -lm \
   -Wl,-rpath,'$ORIGIN/../../lib' \
   -o exercicios/ex03_raio_geografico/ex03
