@@ -1,8 +1,24 @@
-# Atividade 03 — Laboratório de Algoritmos e Estruturas de Dados II
+# Atividade 03 
 
-Este repositório contém uma biblioteca desenvolvida em linguagem C para consultar informações sobre municípios brasileiros por meio da API do Instituto Brasileiro de Geografia e Estatística ([IBGE](https://www.ibge.gov.br/)), além das resoluções dos exercícios propostos na atividade.
+## Informações acadêmicas
 
-A atividade explora a aplicação de estruturas de dados, teoria dos grafos e algoritmos para resolução de problemas envolvendo municípios, distâncias e rotas.
+| Informação | Descrição |
+|---|---|
+| Instituição | Universidade Federal Rural do Semi-Árido (UFERSA) |
+| Curso | Engenharia de Computação |
+| Disciplina | Laboratório de Algoritmos e Estruturas de Dados II |
+| Professor | Kennedy Reurison Lopes |
+
+**Discentes:**
+
+- Enthony Araujo de Oliveira
+- Douglas Patrick Cardozo Freitas
+
+## Sobre a atividade
+
+Este repositório reúne uma biblioteca em linguagem C para consulta de informações sobre municípios brasileiros por meio da API do Instituto Brasileiro de Geografia e Estatística ([IBGE](https://www.ibge.gov.br/)), além das resoluções dos exercícios propostos na atividade.
+
+O trabalho explora a aplicação de estruturas de dados, teoria dos grafos e algoritmos computacionais na resolução de problemas envolvendo municípios, distâncias e rotas.
 
 ## Estrutura do repositório
 
