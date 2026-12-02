@@ -61,7 +61,7 @@ gcc exercicios/ex05_existe_rota/main.c -Iinclude -Llib -libge -lm -o ex05 && LD_
 ### Exercício 6 - Menor rota por distância
 ```bash
 gcc exercicios/ex06_menor_rota_dijkstra/main.c -Iinclude -Llib -libge -lm -o ex06 && LD_LIBRARY_PATH=./lib ./ex06
-```` 
+```
 
 ### Exercício 7 - Município com mais vizinhos por estado
 ```bash
