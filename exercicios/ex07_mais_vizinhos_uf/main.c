@@ -44,16 +44,21 @@ int main(void) {
     }
 
     // busca os dados de todos os municipios
-    for (int i = 0; i < quantidade; i++) {
-        if (ibgeBuscarMunicipio(codigos[i], &cidades[i]) != IBGE_OK) {
-            printf("erro ao buscar municipio %d.\n", codigos[i]);
-            return 1;
-        }
-
-        // mostra o progresso da coleta
-        printf("\rmunicipios carregados: %d/%d", i + 1, quantidade);
-        fflush(stdout);
+    int validos = 0;                                 
+    for (int i = 0; i < quantidade; i++) {           
+        if (ibgeBuscarMunicipio(codigos[i],          
+        &cidades[validos]) != IBGE_OK) {             
+            printf("\nAviso: pulando municipio %d (erro na API).\n", codigos[i]);
+            continue;                                
+        }                                            
+        codigos[validos] = codigos[i];               
+        validos++;                                   
+                                                     
+        printf("\rmunicipios carregados: %d/%d", i + 
+        1, quantidade);                              
+        fflush(stdout);                              
     }
+    quantidade = validos;
 
     printf("\n\n");
 
