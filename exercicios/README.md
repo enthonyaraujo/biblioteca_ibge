@@ -55,20 +55,24 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude -Iexercicios/comum \
 
 ### Exercício 5 - Existe rota entre duas cidades?
 ```bash
-gcc exercicios/ex05_existe_rota/main.c -Iinclude -Llib -libge -lm -o ex05 && LD_LIBRARY_PATH=./lib ./ex05
+gcc exercicios/ex05_existe_rota/main.c -Iinclude -Llib -libge -lm -o ex05 
+LD_LIBRARY_PATH=./lib ./ex05
 ```
 
 ### Exercício 6 - Menor rota por distância
 ```bash
-gcc exercicios/ex06_menor_rota_dijkstra/main.c -Iinclude -Llib -libge -lm -o ex06 && LD_LIBRARY_PATH=./lib ./ex06
+gcc exercicios/ex06_menor_rota_dijkstra/main.c -Iinclude -Llib -libge -lm -o ex06
+LD_LIBRARY_PATH=./lib ./ex06
 ```
 
 ### Exercício 7 - Município com mais vizinhos por estado
 ```bash
-gcc exercicios/ex07_mais_vizinhos_uf/main.c -Iinclude -Llib -libge -lm -o ex07 && LD_LIBRARY_PATH=./lib ./ex07
+gcc exercicios/ex07_mais_vizinhos_uf/main.c -Iinclude -Llib -libge -lm -o ex07
+LD_LIBRARY_PATH=./lib ./ex07
 ```
 
 ### Exercício 8 - Caixeiro viajante com municípios iniciados por A ou B 
 ```bash
-gcc exercicios/ex08_caixeiro_viajante/main.c -Iinclude -Llib -libge -lm -O2 -o ex08 && LD_LIBRARY_PATH=./lib ./ex08
+gcc exercicios/ex08_caixeiro_viajante/main.c -Iinclude -Llib -libge -lm -O2 -o ex08
+LD_LIBRARY_PATH=./lib ./ex08
 ```
