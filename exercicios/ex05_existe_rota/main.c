@@ -5,11 +5,11 @@
 #define max 256
 #define pi 3.141592653589793
 #define raio_da_terra 6371.0
-#define distancia_cidades 20.0
+#define distancia_cidades 20.0 // distancia maxima permitida entre cidades
 
-Municipio cidades[max];
-int codigos[max];
-int quantidade = 0;
+Municipio cidades[max]; // vetor que guarda os dados de cada municipio 
+int codigos[max]; // vetor que guarda os codigos do IBGE de cada municipio
+int quantidade = 0; // quantidade de municipios coletados
 
 double grafo[max][max];
 int visitado[max];
@@ -17,8 +17,8 @@ int caminho[max];
 
 // coleta os municipios do rn
 int coletar_municipio(int codigo, const char *nome, void *contexto) {
-    if (codigo / 100000 == 24) {
-        if (quantidade >= max) {
+    if (codigo / 100000 == 24) { // o codigo 24 indica o RN
+        if (quantidade >= max) { 
             return 0;
         }
 
@@ -61,7 +61,7 @@ int main(void) {
     int origem = -1;
     int destino = -1;
 
-    // coleta os codigos dos municipios
+    // coleta os codigos dos municipios do RN
     if (ibgeListarMunicipios(coletar_municipio, NULL) != IBGE_OK) {
         return 1;
     }
