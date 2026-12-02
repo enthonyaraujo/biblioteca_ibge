@@ -1,29 +1,33 @@
-# Atividade 03
+# Atividade 03 — Laboratório de Algoritmos e Estruturas de Dados II
 
-Esta pasta contém uma biblioteca em C para consultar municípios brasileiros usando a API do IBGE.
+Este repositório contém uma biblioteca desenvolvida em linguagem C para consultar informações sobre municípios brasileiros por meio da API do Instituto Brasileiro de Geografia e Estatística ([IBGE](https://www.ibge.gov.br/)), além das resoluções dos exercícios propostos na atividade.
 
-## Conteúdo
+A atividade explora a aplicação de estruturas de dados, teoria dos grafos e algoritmos para resolução de problemas envolvendo municípios, distâncias e rotas.
 
-- `src/`: código-fonte e cabeçalho da biblioteca;
-- `exercicios/`: exercícios feito pelos alunos;
-- `sample/`: exemplo de programa que utiliza a biblioteca;
-- `docs/`: instruções de uso, fluxogramas e descrição da atividade;
-- `Makefile`: comandos para compilar o projeto;
-- `biblioteca_ibge.zip`: pacote compactado da biblioteca.
+## Estrutura do repositório
 
-Para mais informações, consulte os arquivos dentro de `docs/`.
+| Arquivo ou diretório | Descrição |
+|---|---|
+| [`src/`](src/) | Código-fonte e arquivos de cabeçalho da biblioteca. |
+| [`sample/`](sample/) | Exemplo de utilização da biblioteca em C. |
+| [`docs/`](docs/) | Documentação, instruções de uso, fluxogramas e descrição da atividade. |
+| [`exercicios/`](exercicios/) | Implementações dos exercícios desenvolvidos pelos alunos. |
+| [`Makefile`](Makefile) | Automatização do processo de compilação. |
+| [`biblioteca_ibge.zip`](biblioteca_ibge.zip) | Pacote compactado da biblioteca. |
+| [`RELATORIO.md`](RELATORIO.md) | Relatório com os resultados obtidos durante a atividade. |
 
-## Ordem de leitura
-1. `docs/como_usar.md`: explica como compilar, instalar e utilizar a biblioteca IBGE em um programa C.
-2. `docs/atividade.md`: apresenta a atividade proposta, suas regras e os exercícios envolvendo municípios, grafos e rotas.
+## Documentação
 
-## Aulas Gravadas
+Recomenda-se consultar os documentos na seguinte ordem:
 
-1. Teoria dos Grafos:
-https://drive.google.com/file/d/1zzpTYdiXKSrrPTyshcbp9caAmzQJMXLF/view
+1. [Como utilizar a biblioteca](docs/como_usar.md) — Instruções de compilação, instalação e utilização da biblioteca em programas escritos em C.
+2. [Descrição da atividade](docs/atividade.md) — Enunciados, regras e orientações dos exercícios propostos.
+3. [Relatório de resultados](RELATORIO.md) — Apresentação dos resultados obtidos no desenvolvimento da atividade.
 
-2. Instruções iniciais do trabalho:
-https://drive.google.com/file/d/1-zm0U9U642zVm85986OY5losHHhoe2qD/view?usp=sharing
+## Aulas gravadas
 
-3. Apresentação do trabalho e da biblioteca:
-https://drive.google.com/file/d/18eWbVprSUcqOBNfs430Zs6SppyGp7hgD/view?usp=sharing
+| Aula | Material |
+|---|---|
+| 01 — Teoria dos Grafos | [Assistir à aula](https://drive.google.com/file/d/1zzpTYdiXKSrrPTyshcbp9caAmzQJMXLF/view) |
+| 02 — Instruções iniciais do trabalho | [Assistir à aula](https://drive.google.com/file/d/1-zm0U9U642zVm85986OY5losHHhoe2qD/view) |
+| 03 — Apresentação do trabalho e da biblioteca | [Assistir à aula](https://drive.google.com/file/d/18eWbVprSUcqOBNfs430Zs6SppyGp7hgD/view) |
