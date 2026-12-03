@@ -19,7 +19,7 @@ int anterior[max];
 int coletar_municipio(int codigo, const char *nome, void *contexto) {
     int uf = codigo / 100000;
 
-    if (uf == 24 || uf == 23 || uf == 25) {
+    if (uf == 24 || uf == 23 || uf == 25) { // rn 24, ce 23 e pb 25
         if (quantidade >= max) {
             return 0;
         }
