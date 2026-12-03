@@ -3,7 +3,6 @@ gcc exercicios/prova/main.c -Iinclude -Llib -libge -lm -O2 -o prova
 LD_LIBRARY_PATH=./lib ./prova
 */
 
-
 #include <stdio.h>
 #include <stdlib.h>
 
