@@ -29,7 +29,6 @@ O trabalho explora a aplicação de estruturas de dados, teoria dos grafos e alg
 | [`docs/`](docs/) | Documentação, instruções de uso, fluxogramas e descrição da atividade. |
 | [`exercicios/`](exercicios/) | Implementações dos exercícios desenvolvidos pelos alunos. |
 | [`Makefile`](Makefile) | Automatização do processo de compilação. |
-| [`biblioteca_ibge.zip`](biblioteca_ibge.zip) | Pacote compactado da biblioteca. |
 | [`RELATORIO.md`](RELATORIO.md) | Relatório com os resultados obtidos durante a atividade. |
 
 ## Documentação
