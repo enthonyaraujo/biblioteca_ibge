@@ -76,3 +76,11 @@ LD_LIBRARY_PATH=./lib ./ex07
 gcc exercicios/ex08_caixeiro_viajante/main.c -Iinclude -Llib -libge -lm -O2 -o ex08
 LD_LIBRARY_PATH=./lib ./ex08
 ```
+
+### Executar Prova
+
+```bash
+gcc exercicios/prova/main.c -Iinclude -Llib -libge -lm -O2 -o prova
+LD_LIBRARY_PATH=./lib ./prova
+```
+
