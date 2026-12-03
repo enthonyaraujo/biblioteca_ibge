@@ -28,6 +28,37 @@
 
 Todos os programas foram implementados em **C11** (`gcc -std=c11 -Wall -Wextra -Wpedantic`), utilizando a biblioteca compartilhada fornecida (`include/ibge_api.h` e `lib/libibge.so`), que consulta a API oficial de localidades e malhas do IBGE.
 
+### Compilação e Execução via Makefile
+
+O repositório conta com um [Makefile](Makefile) na raiz que centraliza a compilação de todos os exercícios e programas auxiliares. Todos os binários são gerados dentro da pasta `output/` com `-Wl,-rpath,'$ORIGIN/../lib'` configurado automaticamente, dispensando o uso manual de `LD_LIBRARY_PATH`.
+
+```bash
+# Compilar todos os exercícios e programas em output/
+make all
+
+# Compilar um exercício ou programa específico
+make ex01
+make ex02
+make ex03
+make ex05
+make ex06
+make ex07
+make ex08
+make listarMunicipios
+make consulta_cidade
+
+# Compilar (se necessário) e executar diretamente
+make run ex01
+make run ex05
+make run listarMunicipios
+
+# Remover a pasta output/ e todos os binários gerados
+make clean
+
+# Listar todos os alvos disponíveis
+make help
+```
+
 ### Módulo Compartilhado de Haversine
 
 Para evitar duplicação de código entre os exercícios, a fórmula de Haversine foi centralizada em:
@@ -91,17 +122,7 @@ Aplicando a fórmula de Haversine:
 
 O valor de **135,86 km** representa a **distância de grande círculo** (em linha reta sobre a superfície esférica da Terra) entre os pontos centrais aproximados das caixas envolventes das malhas municipais de Pau dos Ferros e Mossoró. Portanto, **não corresponde à distância real de uma rota por rodovias** (como via BR-405/BR-110), que é maior devido ao traçado das estradas, curvas, relevo e acesso às sedes urbanas.
 
-### Compilação e Saída do Programa
-
-```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude -Iexercicios/comum \
-  exercicios/ex01_distancia_cidades/main.c exercicios/comum/haversine.c exercicios/comum/uf.c \
-  -Llib -libge -lm \
-  -Wl,-rpath,'$ORIGIN/../../lib' \
-  -o exercicios/ex01_distancia_cidades/ex01
-
-./exercicios/ex01_distancia_cidades/ex01
-```
+### Saída do Programa
 
 ```text
 === Exercicio 1: Distancia entre duas cidades ===
@@ -164,17 +185,7 @@ Quer consultar a distancia entre outras cidades? (Sim/Nao): Nao
 
 Entre os 10 municípios mais próximos de Pau dos Ferros, 9 pertencem ao Rio Grande do Norte e 1 pertence ao Ceará (**Ereré/CE**, em 7º lugar, a **19,31 km**). Esse resultado evidencia a localização fronteiriça do Alto Oeste Potiguar e confirma a importância de considerar também os estados vizinhos (CE e PB) na busca.
 
-### Compilação e Saída do Programa
-
-```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude -Iexercicios/comum \
-  exercicios/ex02_dez_mais_proximas/main.c exercicios/comum/haversine.c \
-  -Llib -libge -lm \
-  -Wl,-rpath,'$ORIGIN/../../lib' \
-  -o exercicios/ex02_dez_mais_proximas/ex02
-
-./exercicios/ex02_dez_mais_proximas/ex02
-```
+### Saída do Programa
 
 ```text
 === Exercicio 2: 10 cidades mais proximas de Pau dos Ferros ===
@@ -232,17 +243,7 @@ Pos | Codigo IBGE | UF | Distancia (km) | Municipio
 
 Como a distância geográfica entre Mossoró e Pau dos Ferros é de **135,86 km** (conforme verificado na Questão 1), nenhuma das duas cidades de referência está dentro de `100 km` da outra. Assim, os **8 municípios encontrados** correspondem exatamente à interseção dos dois discos geográficos de raio `100 km` centrados em Mossoró e Pau dos Ferros, concentrando-se na faixa intermediária do Oeste Potiguar (com destaque para **Caraúbas**, praticamente equidistante das duas cidades: 70,67 km de Mossoró e 72,90 km de Pau dos Ferros).
 
-### Compilação e Saída do Programa
-
-```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude -Iexercicios/comum \
-  exercicios/ex03_raio_geografico/main.c exercicios/comum/haversine.c \
-  -Llib -libge -lm \
-  -Wl,-rpath,'$ORIGIN/../../lib' \
-  -o exercicios/ex03_raio_geografico/ex03
-
-./exercicios/ex03_raio_geografico/ex03
-```
+### Saída do Programa
 
 ```text
 === Exercicio 3: Municipios do RN em um raio de 100 km ===
@@ -282,11 +283,7 @@ O programa lista todos os municípios via `ibgeListarMunicipios` e filtra os **1
 - **Resultado:** **Não existe rota** entre **Pau dos Ferros** e **Natal** utilizando apenas conexões de até **20 km**.
 - **Justificativa:** com o limite máximo de 20 km por aresta, o grafo dos municípios do RN fica desconexo entre a região do Alto Oeste (onde está Pau dos Ferros) e a região Leste/Metropolitana (onde está Natal), não havendo sequência contínua de municípios separados por no máximo 20 km que ligue as duas cidades.
 
-### Compilação e Saída do Programa
-
-```bash
-gcc exercicios/ex05_existe_rota/main.c -Iinclude -Llib -libge -lm -o ex05 && LD_LIBRARY_PATH=./lib ./ex05
-```
+### Saída do Programa
 
 ```text
 nao existe rota entre as cidades.
@@ -331,11 +328,7 @@ Foi encontrada uma rota válida respeitando o limite de **30 km** por trecho, pa
 
 - **Distância total da menor rota:** **391,06 km**
 
-### Compilação e Saída do Programa
-
-```bash
-gcc exercicios/ex06_menor_rota_dijkstra/main.c -Iinclude -Llib -libge -lm -o ex06 && LD_LIBRARY_PATH=./lib ./ex06
-```
+### Saída do Programa
 
 ```text
 menor rota encontrada:
@@ -458,11 +451,7 @@ Para cada par de municípios `(i, j)` em todo o país (sem restringir à mesma U
 
 > **Observação:** em estados com municípios territorialmente extensos (RO, AC, RR, MS e MT), nenhum par de centros de caixa envolvente fica a ≤ 15 km, resultando em grau máximo `0` (empate entre todos os municípios do estado). O maior grau do país foi **9 vizinhos** no **RS** (Bom Princípio, Lindolfo Collor, Presidente Lucena e Tupandi).
 
-### Compilação e Saída do Programa
-
-```bash
-gcc exercicios/ex07_mais_vizinhos_uf/main.c -Iinclude -Llib -libge -lm -o ex07 && LD_LIBRARY_PATH=./lib ./ex07
-```
+### Saída do Programa
 
 ```text
 Aviso: pulando municipio 5101837 (erro na API).
@@ -518,11 +507,7 @@ O percurso completo foi exportado para o arquivo [`rota.kml`](rota.kml) (compat�
 
 A distância total de **993,81 km** representa a soma das distâncias em linha reta sobre a esfera terrestre (Haversine) entre os centros aproximados das malhas municipais. Em um trajeto rodoviário real (como o exibido no Google Maps), a distância percorrida é significativamente maior devido ao traçado das rodovias, curvas, contornos geográficos e deslocamento até as sedes urbanas.
 
-### Compilação e Saída do Programa
-
-```bash
-gcc exercicios/ex08_caixeiro_viajante/main.c -Iinclude -Llib -libge -lm -O2 -o ex08 && LD_LIBRARY_PATH=./lib ./ex08
-```
+### Saída do Programa
 
 ```text
 menor rota encontrada:
