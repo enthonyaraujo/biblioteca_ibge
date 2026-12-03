@@ -19,7 +19,9 @@ ALL_BINS := $(EX01_BIN) $(EX02_BIN) $(EX03_BIN) \
             $(EX05_BIN) $(EX06_BIN) $(EX07_BIN) $(EX08_BIN) \
             $(LISTAR_BIN) $(SAMPLE_BIN)
 
-.PHONY: all clean help ex01 ex02 ex03 ex05 ex06 ex07 ex08 listarMunicipios consulta_cidade
+.PHONY: all clean help run ex01 ex02 ex03 ex05 ex06 ex07 ex08 listarMunicipios consulta_cidade
+
+RUN_TARGET := $(word 2,$(MAKECMDGOALS))
 
 all: $(ALL_BINS)
 
@@ -63,6 +65,14 @@ $(LISTAR_BIN): src/listarMunicipios.c | $(OUT_DIR)
 $(SAMPLE_BIN): sample/consulta_cidade.c | $(OUT_DIR)
 	$(CC) -Iinclude $^ -Llib -libge $(RPATH) -o $@
 
+run:
+	@if [ -z "$(RUN_TARGET)" ]; then \
+		echo "Uso: make run <alvo> (ex.: make run ex01)"; \
+		exit 1; \
+	fi
+	@$(MAKE) --no-print-directory $(RUN_TARGET)
+	@./$(OUT_DIR)/$(RUN_TARGET)
+
 clean:
 	rm -rf $(OUT_DIR)
 
@@ -78,4 +88,5 @@ help:
 	@echo "  make ex08             - Compila o Exercício 8"
 	@echo "  make listarMunicipios - Compila src/listarMunicipios.c"
 	@echo "  make consulta_cidade  - Compila sample/consulta_cidade.c"
+	@echo "  make run <alvo>       - Compila e executa o alvo (ex.: make run ex01)"
 	@echo "  make clean            - Remove a pasta $(OUT_DIR)/"
